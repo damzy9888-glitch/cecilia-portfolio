@@ -1,0 +1,210 @@
+import React from "react";
+
+// Single-file React portfolio component for Cecilia Adewusi
+// Tailwind CSS classes are used for styling (no imports needed here).
+// Default export is a ready-to-drop-in component for a React app.
+
+export default function CeciliaPortfolio() {
+  const resumeLink = "sandbox:/mnt/data/Cecilia_Adewusi_Resume.pdf";
+
+  const experience = {
+    video: [
+      {company: "VisualScope Media Ltd", location: "Lagos, Nigeria", role: "Video Editor", date: "June 2023 – Present"},
+      {company: "Creative Echo Studios", location: "Abuja, Nigeria", role: "Video Editor (Freelance)", date: "January 2023 – May 2023"},
+      {company: "Prime Vision Africa", location: "Lagos, Nigeria", role: "Assistant Video Editor", date: "July 2022 – December 2022"},
+      {company: "Neon Pictures Studio", location: "Ibadan, Nigeria", role: "Intern Video Editor", date: "March 2022 – June 2022"}
+    ],
+    animation: [
+      {company: "MotionField Creative Agency", location: "Lagos, Nigeria", role: "3D Animator", date: "July 2023 – Present"},
+      {company: "VisionCraft Studios", location: "Abuja, Nigeria", role: "Freelance 3D Animator", date: "February 2023 – June 2023"},
+      {company: "NovaFX Productions", location: "Port Harcourt, Nigeria", role: "3D Artist", date: "August 2022 – January 2023"},
+      {company: "PixelVerse Animation Lab", location: "Lagos, Nigeria", role: "Assistant 3D Modeler", date: "March 2022 – July 2022"},
+      {company: "Studio One Motion Works", location: "Lagos, Nigeria", role: "Intern 3D Animator", date: "January 2022 – February 2022"}
+    ],
+    motion: [
+      {company: "Creatrix Digital Agency", location: "Abuja, Nigeria", role: "Motion Graphics Designer", date: "June 2022 – Present"},
+      {company: "FrameFlow Studios", location: "Lagos, Nigeria", role: "Junior Motion Graphics Artist", date: "August 2021 – May 2022"}
+    ]
+  };
+
+  const skills = [
+    "Video editing & post-production",
+    "Storyboarding & visual storytelling",
+    "3D modeling, rigging & animation",
+    "Motion graphics & compositing",
+    "Color grading & correction",
+    "Audio sync & sound design",
+    "Lighting, rendering & texturing",
+    "VFX basics & compositing"
+  ];
+
+  const tools = [
+    "Adobe Premiere Pro",
+    "DaVinci Resolve",
+    "Final Cut Pro",
+    "Adobe After Effects",
+    "Blender",
+    "Cinema 4D",
+    "Autodesk Maya",
+    "Adobe Photoshop",
+    "Adobe Illustrator",
+    "Adobe Audition",
+    "Figma",
+    "Canva"
+  ];
+
+  const portfolioItems = [
+    {title: "Social Campaign — Brand X", subtitle: "Promo edit & motion graphics", img: "https://images.unsplash.com/photo-1518779578993-ec3579fee39f?auto=format&fit=crop&w=800&q=60"},
+    {title: "3D Product Walkthrough", subtitle: "3D modelling & animation", img: "https://images.unsplash.com/photo-1506765515384-028b60a970df?auto=format&fit=crop&w=800&q=60"},
+    {title: "Explainer Video — Fintech", subtitle: "Character animation & VFX", img: "https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?auto=format&fit=crop&w=800&q=60"}
+  ];
+
+  return (
+    <div className="min-h-screen bg-gray-50 text-gray-900 font-sans">
+      <header className="bg-white shadow">
+        <div className="container mx-auto px-6 py-6 flex items-center justify-between">
+          <div>
+            <h1 className="text-2xl font-bold">Cecilia Adewusi</h1>
+            <p className="text-sm">Video Editor • 3D Animator • Motion Graphics Designer</p>
+          </div>
+          <div className="flex items-center space-x-4">
+            <a href={resumeLink} className="inline-block px-4 py-2 border rounded text-sm hover:bg-gray-100" download>
+              Download Resume
+            </a>
+            <a href="#contact" className="inline-block px-4 py-2 bg-indigo-600 text-white rounded text-sm hover:bg-indigo-700">Contact</a>
+          </div>
+        </div>
+      </header>
+
+      <main className="container mx-auto px-6 py-12">
+        {/* Hero */}
+        <section className="grid lg:grid-cols-3 gap-8 items-center mb-12">
+          <div className="lg:col-span-2">
+            <h2 className="text-3xl font-extrabold mb-4">I craft video stories, 3D worlds and motion graphics that communicate.</h2>
+            <p className="text-gray-700 mb-6">I'm Cecilia — a video editor, 3D animator and motion graphics designer based in Abuja, Nigeria. I combine editing, animation and motion design to deliver content for brands, social media and campaigns.</p>
+            <div className="flex gap-3">
+              <a href="#portfolio" className="px-5 py-3 bg-indigo-600 text-white rounded-md shadow-sm">View portfolio</a>
+              <a href={resumeLink} className="px-5 py-3 border rounded-md" download>Download CV</a>
+            </div>
+          </div>
+          <div className="hidden lg:block">
+            <div className="bg-gradient-to-br from-indigo-50 to-white rounded-lg p-6 h-full flex items-center justify-center">
+              <div className="text-center">
+                <div className="w-48 h-48 rounded-full bg-gray-200 flex items-center justify-center text-gray-500">Photo</div>
+                <p className="mt-4 text-sm">Available for freelance & full-time roles</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Skills & Tools */}
+        <section className="grid md:grid-cols-2 gap-8 mb-12">
+          <div className="bg-white rounded-lg p-6 shadow-sm">
+            <h3 className="font-bold mb-3">Skills</h3>
+            <ul className="list-disc pl-5 space-y-2 text-sm text-gray-700">
+              {skills.map((s) => <li key={s}>{s}</li>)}
+            </ul>
+          </div>
+
+          <div className="bg-white rounded-lg p-6 shadow-sm">
+            <h3 className="font-bold mb-3">Tools</h3>
+            <div className="flex flex-wrap gap-2">
+              {tools.map(t => (
+                <span key={t} className="text-xs px-3 py-1 border rounded-full">{t}</span>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Experience */}
+        <section className="mb-12">
+          <h3 className="text-xl font-bold mb-4">Experience</h3>
+
+          <div className="grid md:grid-cols-3 gap-6">
+            <div className="bg-white rounded-lg p-4 shadow-sm">
+              <h4 className="font-semibold">Video Editing</h4>
+              <p className="text-xs text-gray-500 mb-3">2 Years experience</p>
+              <ul className="space-y-3 text-sm">
+                {experience.video.map((e) => (
+                  <li key={e.company}>
+                    <div className="font-medium">{e.role} — {e.company}</div>
+                    <div className="text-xs text-gray-500">{e.date} • {e.location}</div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="bg-white rounded-lg p-4 shadow-sm">
+              <h4 className="font-semibold">3D Animation</h4>
+              <p className="text-xs text-gray-500 mb-3">2 Years experience</p>
+              <ul className="space-y-3 text-sm">
+                {experience.animation.map((e) => (
+                  <li key={e.company}>
+                    <div className="font-medium">{e.role} — {e.company}</div>
+                    <div className="text-xs text-gray-500">{e.date} • {e.location}</div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="bg-white rounded-lg p-4 shadow-sm">
+              <h4 className="font-semibold">Motion Graphics</h4>
+              <p className="text-xs text-gray-500 mb-3">3 Years experience</p>
+              <ul className="space-y-3 text-sm">
+                {experience.motion.map((e) => (
+                  <li key={e.company}>
+                    <div className="font-medium">{e.role} — {e.company}</div>
+                    <div className="text-xs text-gray-500">{e.date} • {e.location}</div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        {/* Portfolio gallery */}
+        <section id="portfolio" className="mb-12">
+          <h3 className="text-xl font-bold mb-4">Selected work</h3>
+          <div className="grid md:grid-cols-3 gap-4">
+            {portfolioItems.map((p) => (
+              <article key={p.title} className="bg-white rounded-lg overflow-hidden shadow-sm">
+                <img src={p.img} alt={p.title} className="w-full h-40 object-cover" />
+                <div className="p-4">
+                  <h4 className="font-semibold">{p.title}</h4>
+                  <p className="text-sm text-gray-600">{p.subtitle}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        {/* Education */}
+        <section className="mb-12">
+          <h3 className="text-xl font-bold mb-3">Education</h3>
+          <div className="bg-white rounded-lg p-4 shadow-sm">
+            <div className="font-medium">Federal University of Technology, Minna</div>
+            <div className="text-sm text-gray-600">B.Tech — Surveying and Geoinformatics | Expected graduation: 2025</div>
+          </div>
+        </section>
+
+        {/* Contact */}
+        <section id="contact" className="mb-12">
+          <h3 className="text-xl font-bold mb-3">Contact</h3>
+          <div className="bg-white rounded-lg p-6 shadow-sm md:flex md:justify-between md:items-center">
+            <div>
+              <p className="font-medium">Cecilia Adewusi</p>
+              <p className="text-sm text-gray-600">Email: <a href="mailto:adewusidami07@gmail.com" className="text-indigo-600">adewusidami07@gmail.com</a></p>
+              <p className="text-sm text-gray-600">Phone: <a href="tel:+2348105238684" className="text-indigo-600">+234 810 523 8684</a></p>
+              <p className="text-sm text-gray-600">Location: Abuja, Nigeria</p>
+            </div>
+            <div className="mt-4 md:mt-0">
+              <a href={resumeLink} className="px-4 py-2 bg-indigo-600 text-white rounded-md" download>Download Resume</a>
+            </div>
+          </div>
+        </section>
+
+        <footer className="text-center text-xs text-gray-500 py-6">© {new Date().getFullYear()} Cecilia Adewusi — Portfolio</footer>
+      </main>
+    </div>
+  );
+}
